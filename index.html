@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akü Coders | Pro Blockchain Simülatörü</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <h1>🧊 Akü Coders <span>Pro Simülatör</span></h1>
+        </div>
+        <div class="controls">
+            <button id="validateChainBtn" class="btn-warning">Ağı Doğrula</button>
+            <button id="resetChainBtn" class="btn-danger">Ağı Sıfırla</button>
+        </div>
+    </header>
+
+    <div class="dashboard-wrapper">
+        <div class="dashboard">
+            <div class="stat-box">
+                <span class="stat-title">Toplam Blok</span>
+                <strong id="statTotalBlocks" class="stat-value">0</strong>
+            </div>
+            <div class="stat-box">
+                <span class="stat-title">Madencilik Zorluğu</span>
+                <strong id="statDifficulty" class="stat-value text-primary">3</strong>
+            </div>
+            <div class="stat-box">
+                <span class="stat-title">Ağ Güvenlik Durumu</span>
+                <strong id="statStatus" class="stat-value status-safe">GÜVENLİ</strong>
+            </div>
+        </div>
+    </div>
+
+    <section class="topology-section">
+        <h2><span class="icon">📡</span> Siber Ağ Topolojisi (Canlı Düğüm Haritası)</h2>
+        <p class="subtitle">Ağdaki blokların birbirine kriptografik bağlarla nasıl bağlandığını gösteren canlı radar.</p>
+        <div class="topology-map" id="topologyMap">
+            </div>
+    </section>
+
+    <main class="container">
+        <div class="left-panel">
+            <section class="settings-section">
+                <h2><span class="icon">⚙️</span> Sistem Ayarları</h2>
+                <div class="form-group">
+                    <label for="difficultySlider">Zorluk Seviyesi (1 - 5): <span id="diffValue" class="text-primary">3</span></label>
+                    <input type="range" id="difficultySlider" min="1" max="5" value="3" class="slider">
+                    <p class="subtitle mt-10">Zorluk arttıkça şifre çözme süresi (PoW) uzar.</p>
+                </div>
+            </section>
+
+            <section class="mining-section">
+                <h2><span class="icon">⛏️</span> Yeni Blok Kaz (Mining)</h2>
+                <div class="form-group">
+                    <label for="blockData">Blok İçeriği (Transfer / Belge / Veri):</label>
+                    <textarea id="blockData" rows="3" placeholder="Örn: Akü Coders takımına 100 puan eklendi..."></textarea>
+                </div>
+                <button id="mineBlockBtn" class="btn-primary">
+                    <span id="btnText">Bloğu Kaz ve Ağa Ekle</span>
+                    <span id="loading" class="spinner" style="display: none;"></span>
+                </button>
+                <p id="miningLogs" class="logs"></p>
+            </section>
+        </div>
+
+        <section class="blockchain-visualizer">
+            <h2><span class="icon">⛓️</span> Blok Verileri (Detaylı Görünüm)</h2>
+            <p class="subtitle">İpucu: Geçmişteki bir bloğun verisini değiştirerek sistemin nasıl 'Hack' algıladığını test edebilirsiniz.</p>
+            <div id="chainContainer" class="chain-container">
+                </div>
+        </section>
+    </main>
+
+    <section class="ledger-section">
+        <div class="ledger-header">
+            <h2><span class="icon">📊</span> Ağ Geçmişi Kayıt Defteri (Ledger)</h2>
+            <button id="exportCsvBtn" class="btn-success"><span class="icon">📥</span> Raporu İndir (CSV)</button>
+        </div>
+        <div class="table-responsive">
+            <table class="ledger-table">
+                <thead>
+                    <tr>
+                        <th>Blok #</th>
+                        <th>Tarih / Saat</th>
+                        <th>Nonce</th>
+                        <th>Veri Özeti</th>
+                        <th>Blok Hash Değeri</th>
+                    </tr>
+                </thead>
+                <tbody id="ledgerBody">
+                    </tbody>
+            </table>
+        </div>
+    </section>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

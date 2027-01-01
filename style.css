@@ -1,0 +1,130 @@
+:root {
+    --bg-color: #090b10;
+    --card-bg: #11151c;
+    --primary: #00ff88;
+    --primary-glow: rgba(0, 255, 136, 0.2);
+    --danger: #ff3366;
+    --danger-glow: rgba(255, 51, 102, 0.2);
+    --warning: #ffcc00;
+    --success: #00e676;
+    --text-main: #e2e8f0;
+    --text-muted: #64748b;
+    --border: #1e293b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Consolas', 'Courier New', monospace; }
+
+body { background-color: var(--bg-color); color: var(--text-main); padding-bottom: 50px; }
+
+.text-primary { color: var(--primary); }
+.mt-10 { margin-top: 10px; }
+
+.header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 40px; background-color: var(--card-bg); border-bottom: 1px solid var(--border);
+}
+
+.header h1 { font-size: 22px; color: #fff; }
+.header span { color: var(--primary); }
+
+.dashboard-wrapper { padding: 20px 40px; background-color: rgba(17, 21, 28, 0.8); border-bottom: 1px solid var(--border); }
+.dashboard { display: flex; justify-content: space-around; max-width: 1300px; margin: 0 auto; }
+.stat-box { display: flex; flex-direction: column; align-items: center; background: var(--bg-color); padding: 15px 30px; border-radius: 8px; border: 1px solid var(--border); width: 30%; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); }
+.stat-title { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+.stat-value { font-size: 24px; font-weight: bold; }
+.status-safe { color: var(--primary); text-shadow: 0 0 10px var(--primary-glow); }
+.status-danger { color: var(--danger); text-shadow: 0 0 10px var(--danger-glow); }
+
+/* YENİ: Topoloji Haritası Stilleri */
+.topology-section { max-width: 1300px; margin: 30px auto 0; padding: 0 20px; }
+.topology-map { 
+    display: flex; align-items: center; overflow-x: auto; padding: 40px 20px; 
+    background: radial-gradient(circle at center, #11151c 0%, #090b10 100%); 
+    border: 1px solid var(--border); border-radius: 8px; position: relative; 
+    box-shadow: inset 0 0 30px rgba(0, 255, 136, 0.05); 
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 30px 30px; background-position: center center;
+}
+
+/* Siber Düğümler (Nodes) */
+.cyber-node {
+    width: 50px; height: 50px; border-radius: 50%; background: var(--card-bg); 
+    border: 2px solid var(--primary); box-shadow: 0 0 15px var(--primary-glow); 
+    display: flex; align-items: center; justify-content: center; 
+    font-size: 14px; font-weight: bold; color: var(--primary); 
+    position: relative; z-index: 2; flex-shrink: 0; transition: 0.3s;
+}
+
+/* Düğümleri Bağlayan Çizgiler */
+.cyber-node::after {
+    content: ''; position: absolute; width: 60px; height: 3px; 
+    background: var(--primary); left: 100%; top: 50%; 
+    transform: translateY(-50%); z-index: -1; box-shadow: 0 0 10px var(--primary-glow);
+}
+.cyber-node:last-child::after { display: none; }
+
+/* Hack Anında Kırmızıya Dönen Düğümler */
+.cyber-node.hacked { border-color: var(--danger); color: var(--danger); box-shadow: 0 0 25px var(--danger-glow); animation: pulse-red 1s infinite; }
+.cyber-node.hacked::after { background: var(--danger); box-shadow: 0 0 10px var(--danger-glow); }
+
+@keyframes pulse-red { 0% { box-shadow: 0 0 15px var(--danger-glow); } 50% { box-shadow: 0 0 30px rgba(255, 51, 102, 0.6); } 100% { box-shadow: 0 0 15px var(--danger-glow); } }
+
+.container { max-width: 1300px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 350px 1fr; gap: 30px; }
+.left-panel { display: flex; flex-direction: column; gap: 20px; }
+
+section { background-color: var(--card-bg); padding: 25px; border-radius: 8px; border: 1px solid var(--border); }
+h2 { font-size: 18px; margin-bottom: 15px; border-bottom: 1px solid var(--border); padding-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+.subtitle { font-size: 12px; color: var(--text-muted); margin-bottom: 20px; }
+
+.slider { -webkit-appearance: none; width: 100%; height: 8px; border-radius: 5px; background: var(--border); outline: none; margin-top: 10px; }
+.slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--primary); cursor: pointer; box-shadow: 0 0 10px var(--primary-glow); }
+
+textarea { width: 100%; padding: 12px; background-color: var(--bg-color); border: 1px solid var(--border); color: var(--primary); border-radius: 6px; resize: none; outline: none; transition: 0.3s; }
+textarea:focus { border-color: var(--primary); box-shadow: 0 0 10px var(--primary-glow); }
+
+button { padding: 12px 20px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px;}
+.btn-primary { background-color: var(--primary); color: #000; width: 100%; }
+.btn-primary:hover { background-color: #00cc6a; box-shadow: 0 0 15px var(--primary-glow); }
+.btn-danger { background-color: transparent; color: var(--danger); border: 1px solid var(--danger); }
+.btn-danger:hover { background-color: var(--danger); color: #fff; }
+.btn-warning { background-color: transparent; color: var(--warning); border: 1px solid var(--warning); }
+.btn-warning:hover { background-color: var(--warning); color: #000; }
+.btn-success { background-color: transparent; color: var(--success); border: 1px solid var(--success); padding: 8px 15px; font-size: 13px; }
+.btn-success:hover { background-color: var(--success); color: #000; box-shadow: 0 0 15px rgba(0, 230, 118, 0.4); }
+.controls { display: flex; gap: 10px; }
+
+.spinner { width: 16px; height: 16px; border: 3px solid rgba(0, 0, 0, 0.3); border-top-color: #000; border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.logs { margin-top: 15px; font-size: 12px; color: var(--warning); min-height: 20px; }
+
+.chain-container { display: flex; flex-direction: column; gap: 25px; max-height: 800px; overflow-y: auto; padding-right: 10px;}
+.chain-container::-webkit-scrollbar { width: 8px; }
+.chain-container::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.block-card { background-color: var(--bg-color); border: 1px solid var(--primary); border-radius: 8px; padding: 20px; position: relative; box-shadow: 0 0 15px var(--primary-glow); transition: 0.3s; }
+.block-card.invalid { border-color: var(--danger); box-shadow: 0 0 20px var(--danger-glow); }
+.block-card:not(:last-child)::after { content: '↓'; position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%); color: var(--primary); font-size: 20px; font-weight: bold; }
+.block-card.invalid:not(:last-child)::after { color: var(--danger); }
+.block-header { display: flex; justify-content: space-between; margin-bottom: 15px; color: var(--text-muted); font-size: 14px; }
+.block-badge { background-color: var(--primary); color: #000; padding: 3px 8px; border-radius: 4px; font-weight: bold; }
+.block-card.invalid .block-badge { background-color: var(--danger); color: #fff; }
+.block-details { display: grid; gap: 10px; font-size: 13px; }
+.detail-row { display: flex; flex-direction: column; gap: 5px; }
+.detail-label { color: var(--text-muted); }
+.detail-value { word-break: break-all; background-color: var(--card-bg); padding: 8px; border-radius: 4px; border: 1px solid var(--border); }
+.hash-text { color: var(--warning); }
+.block-card.invalid .hash-text { color: var(--danger); }
+.editable-data { border-color: var(--border); color: var(--text-main); transition: 0.3s; }
+.editable-data:focus { border-color: var(--warning); background-color: rgba(255, 204, 0, 0.05); }
+
+.ledger-section { max-width: 1300px; margin: 0 auto; }
+.ledger-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 15px;}
+.ledger-header h2 { border: none; margin: 0; padding: 0; }
+.table-responsive { overflow-x: auto; }
+.ledger-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+.ledger-table th, .ledger-table td { padding: 12px 15px; border-bottom: 1px solid var(--border); }
+.ledger-table th { background-color: var(--bg-color); color: var(--text-muted); font-weight: normal; text-transform: uppercase; letter-spacing: 1px; }
+.ledger-table tbody tr:hover { background-color: rgba(255,255,255,0.02); }
+.ledger-hash { color: var(--primary); word-break: break-all; font-size: 12px; }
+.invalid-row td { color: var(--danger); }
+.invalid-row .ledger-hash { color: var(--danger); }
